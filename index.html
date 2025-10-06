@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SweetByte | Tienda de Dulces</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<header class="header">
+    <h1>SweetByte</h1>
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Tienda</a>
+        <!--<span id="cart-count">0</span> será donde mostremos cuántos productos hay en el carrito.-->
+        <a href="#">Carrito ( <span id="cart-count">0</span> )</a>
+    </nav>
+</header>
+
+<main class="products-container" id="product-list">
+    <!-- Aquí se cargarán los productos -->
+</main>
+
+<!-- Ventana flotante del carrito -->
+<div id="carrito-modal" class="carrito-modal hidden">
+    <div class="carrito-content">
+        <h2>Tu Carrito</h2>
+        <ul id="carrito-list"></ul>
+        <p>Total: $<span id="cart-total">0</span> MXN</p>
+        <button id="cerrar-carrito">Cerrar</button>
+    </div>
+</div>
+
+
+<footer>
+    <p>© 2025 SweetByte - Todos los derechos reservados</p>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+
+</body>
+</html>
