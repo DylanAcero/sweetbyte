@@ -113,10 +113,18 @@ footer {
   display: none;
 }
 
+.hidden {
+    display: none;
+}
+
 #carrito-list {
   list-style: none;
   margin: 1rem 0;
   padding: 0;
+  /*Estilos nuevos para scroll*/
+  max-height: 300px; /*Un límite razonable para el modal de 400px*/
+  overflow-y: auto;
+  padding-right: 15px; /*para que el scroll no pegue con el borde*/
 }
 
 #carrito-list li {
@@ -124,3 +132,87 @@ footer {
   justify-content: space-between;
   margin-bottom: 0.5rem;
 }
+
+/* Nuevos estilos para el elemento del carrito (carrito-item) */
+
+.carrito-item {
+    border-bottom: 1px solid #eee; /* Separador sutil */
+    padding: 0.75rem 0;
+    align-items: center; /* Asegura centrado vertical */
+}
+
+.item-info-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-imagen {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%; /* Hacemos la imagen redonda */
+}
+
+.item-details {
+    text-align: left;
+}
+
+.item-nombre {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.item-precio-unitario {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Estilos para los Controles de Cantidad */
+
+.item-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-control, .btn-remove {
+    background: #f2f2f2;
+    border: 1px solid #ccc;
+    color: var(--text-color);
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-control:hover {
+    background: #ddd;
+}
+
+.btn-remove {
+    background-color: #ffcccc; /* Fondo suave para eliminar */
+    border-color: #ff7b00; /* Usamos el color principal para el borde */
+    color: var(--main-color);
+}
+
+#cerrar-carrito {
+     /* Apariencia General */
+     background-color: var(--main-color); /* Usa el color principal de la marca [2] */
+     color: white; /* Texto en blanco para contraste [1] */
+     border: none;
+     padding: 0.75rem 1rem;
+     border-radius: 6px; /* Borde redondeado consistente con .btn-agregar [1] */
+     cursor: pointer;
+     margin-top: 1.5rem; /* Separación del total del carrito */
+     width: 100%; /* Hace que ocupe todo el ancho del modal para máxima prominencia */
+     transition: background-color 0.3s ease; /* Transición suave [1] */
+ }
+
+ #cerrar-carrito:hover {
+     background-color: #e66a00; /* Efecto hover consistente con el estilo de .btn-agregar [1] */
+ }

@@ -56,19 +56,19 @@ export function mostrarCarrito() {
     const li = document.createElement('li');
     li.className = 'carrito-item';
     li.innerHTML = `
-      <div class="item-left">
-        <img src="${item.imagen}" alt="${item.nombre}" width="48" height="48" />
-        <div class="item-meta">
-          <div class="item-nombre">${item.nombre}</div>
-          <div class="item-precio">$${item.precio}</div>
+        <div class="item-info-group">
+            <img src="${item.imagen}" alt="${item.nombre}" class="item-imagen">
+            <div class="item-details">
+                <h4 class="item-nombre">${item.nombre}</h4>
+                <p class="item-precio-unitario">$${item.precio} MXN</p>
+            </div>
         </div>
-      </div>
-      <div class="item-right">
-        <button class="minus" data-id="${item.id}">-</button>
-        <span class="cantidad">${item.cantidad}</span>
-        <button class="plus" data-id="${item.id}">+</button>
-        <button class="remove" data-id="${item.id}">X</button>
-      </div>
+        <div class="item-controls-group">
+            <button class="btn-control minus" data-id="${item.id}">-</button>
+            <span class="item-cantidad">${item.cantidad}</span>
+            <button class="btn-control plus" data-id="${item.id}">+</button>
+            <button class="btn-remove remove" data-id="${item.id}">X</button>
+        </div>
     `;
     carritoListEl.appendChild(li);
   });
@@ -108,6 +108,41 @@ export function mostrarCarrito() {
 }
 
 export function attachUIEvents() {
+
+const navTiendaBtn = document.getElementById('nav-tienda');
+const productsContainer = document.querySelector('.products-container'); // Contenedor de productos
+const empresaInfo = document.getElementById('empresa-info');
+
+if (navTiendaBtn && productsContainer && empresaInfo) {
+    navTiendaBtn.addEventListener('click', (e) => {
+        // Evita que el enlace # recargue la página
+        e.preventDefault();
+
+        // 1. Mostrar la Tienda (productos)
+        productsContainer.classList.remove('hidden');
+
+        // 2. Ocultar la información de la Empresa
+        empresaInfo.classList.add('hidden');
+    });
+}
+
+
+const navInicioBtn = document.getElementById('nav-inicio');
+// Asumiendo que productsContainer y empresaInfo ya están definidos
+
+if (navInicioBtn && productsContainer && empresaInfo) {
+    navInicioBtn.addEventListener('click', (e) => {
+        // Evita que el enlace # recargue la página
+        e.preventDefault();
+
+        // 1. Mostrar la información de la Empresa
+        empresaInfo.classList.remove('hidden'); // Hace visible la info de la empresa
+
+        // 2. Ocultar la Tienda (productos)
+        productsContainer.classList.add('hidden'); // Oculta el catálogo de productos
+    });
+}
+
   const cartCountEl = document.getElementById('cart-count');
   const carritoModal = document.getElementById('carrito-modal');
   const cerrarCarritoBtn = document.getElementById('cerrar-carrito');
